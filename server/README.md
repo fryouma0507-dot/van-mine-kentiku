@@ -2,9 +2,9 @@
 
 総RAM 8GB・同時接続約10人を想定した構成です。
 
-このディレクトリの `mods/` にある68個のJARが、サーバー用の配布内容です。
+このディレクトリの `mods/` にある66個のJARが、サーバー用の配布内容です。
 
-`server` ブランチの `12b59b9` に含まれていた68個のMODを、内容を変更せず移設しています。
+旧 `server` ブランチの `12b59b9` から移設した構成を基に、Biomes O’ PlentyをTerralithへ差し替えています。旧構成専用のTerraBlenderとGlitchCoreも除去し、JAR数は66個です。
 
 ### 導入手順
 
@@ -18,7 +18,11 @@
 - Athenaは描画用ですが、この版のCobbleFurniesが両側の必須依存先として指定しているため残しています。
 - JEIはサーバー側のレシピ同期にも使うため、MezzConfigとともに残しています。
 - クライアント専用のSeasonHud・VeinMiner Hotkey・Fusionは同梱していません。
-- 起動確認は移設前の同一68個構成に対するものです。移設先でのサーバー起動・接続試験は未実施です。
+- Terralith 2.6.5はサーバー側に導入しています。必須のLithostitched 1.8.0以上に対し、2.0.6を同梱しています。
+- Terralithは新規ワールドへの導入を推奨します。既存ワールドへの追加や導入後の取り外しは避けてください。Biomes O’ Plentyのブロックを使用した既存ワールドも、そのまま移行できるとは限りません。[Terralith公式の注意事項](https://modrinth.com/mod/terralith)
+- Biomes O’ Plentyと専用ライブラリのTerraBlender・GlitchCoreは、両側の配布から除去しています。
+- 参加者用クライアントにはTerralithを同梱していません。Terralithによるサーバーの地形生成に、クライアント側への追加は不要です。
+- 過去の起動確認はBiomes O’ Plentyを含む旧構成に対するものです。Terralith差し替え後のサーバー起動・ワールド生成・接続は、今回の変更では確認していません。
 
 ### 対応バージョン
 
@@ -36,7 +40,7 @@
 
 | Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|---|
-| Biomes O’ Plenty | 50 種以上の新バイオーム・樹木・植物を追加 | バイオーム拡張 | 両方 | `26.3.0.0.18`（beta） | [Modrinth](https://modrinth.com/mod/biomes-o-plenty/version/Vh96Z5Yo) | `BiomesOPlenty-neoforge-26.3-26.3.0.0.18.jar` |
+| Terralith | バニラのブロックで約100のバイオームと多彩な地形を追加 | バイオーム・地形改変 | サーバー | `2.6.5+26.3` | [Modrinth](https://modrinth.com/mod/terralith/version/GpiePbRq) | `Terralith_v2.6.5+26.3-neoforge.jar` |
 | Ecliptic Seasons | 二十四節気ベースの四季（天候・日照・積雪・作物変化）を追加 | 四季 | 両方 | `0.15.6` | [Modrinth](https://modrinth.com/mod/ecliptic-seasons/version/i7LAJqYh) | `EclipticSeasons-26.3-neoforge-0.15.6.jar` |
 | Sophisticated Backpacks | アップグレード可能な高機能バックパックを追加 | バックパック | 両方 | `26.3-3.26.23.2266` | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks/version/876hPUgq) | `sophisticatedbackpacks-26.3-3.26.23.2266.jar` |
 | VeinMiner | つながった鉱石などを一括採掘 | 一括破壊 | サーバー（Hotkey使用クライアントにも必要） | `2.14.1` | [Modrinth](https://modrinth.com/mod/veinminer/version/6LP7NYWv) | `veinminer-neoforge-2.14.1.jar` |
@@ -107,8 +111,6 @@
 
 | Mod 名 | 依存している本体 Mod | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|
-| TerraBlender | Biomes O’ Plenty | 両方 | `26.3.0.0.9`（beta） | [Modrinth](https://modrinth.com/mod/terrablender/version/Vmc9zVfq) | `TerraBlender-neoforge-26.3-26.3.0.0.9.jar` |
-| GlitchCore | Biomes O’ Plenty | 両方 | `26.3.0.0.5`（beta） | [Modrinth](https://modrinth.com/mod/glitchcore/version/pQgy3bfh) | `GlitchCore-neoforge-26.3-26.3.0.0.5.jar` |
 | Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
 | Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
 | Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
@@ -121,7 +123,7 @@
 | SuperMartijn642’s Config Lib | Rechiseled | 両方 | `1.1.8-neoforge-mc26.3` | [Modrinth](https://modrinth.com/mod/supermartijn642s-config-lib/version/FWhB6iGJ) | `supermartijn642configlib-1.1.8-neoforge-mc26.3.jar` |
 | Puzzles Lib | Stoneworks、Diagonal Fences | 両方 | `26.3.19` | [Modrinth](https://modrinth.com/mod/puzzles-lib/version/CgGKiu2a) | `puzzleslib-v26.3.19-mc26.3.x+neoforge.jar` |
 | Cristel Lib | Towns and Towers | サーバー | `neoforge-26.3-3.1.13` | [Modrinth](https://modrinth.com/mod/cristel-lib/version/v197aEhs) | `cristellib-neoforge-26.3-3.1.13.jar` |
-| Lithostitched | ChoiceTheorem’s Overhauled Village | サーバー | `2.0.6-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/lithostitched/version/sQznZoKs) | `lithostitched-2.0.6-neoforge-26.3.jar` |
+| Lithostitched | Terralith、ChoiceTheorem’s Overhauled Village | サーバー | `2.0.6-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/lithostitched/version/sQznZoKs) | `lithostitched-2.0.6-neoforge-26.3.jar` |
 | Moog’s Structure Lib | MVS - Moog’s Voyager Structures | サーバー | `3.4.2-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/moogs-structure-lib/version/DyrpWnuR) | `MoogsStructureLib-neoforge-26.3-3.4.2.jar` |
 | Resourceful Config | Structure Layout Optimizer | サーバー | `6.0.2` | [Modrinth](https://modrinth.com/mod/resourceful-config/version/qT3EZMil) | `ResourcefulConfig-6.0.2.jar` |
 | MezzConfig | Just Enough Items (JEI) | 両方 | `0.7.1`（beta） | [Modrinth](https://modrinth.com/mod/mezzconfig/version/Y5gRtxs4) | `mezz_config-26.3-neoforge-0.7.1-standalone.jar` |

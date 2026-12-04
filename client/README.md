@@ -1,8 +1,8 @@
 ## vanmine クライアント用MOD構成
 
-このディレクトリの `mods/` にある56個のJARが、クライアント用の配布内容です。
+このディレクトリの `mods/` にある53個のJARが、クライアント用の配布内容です。
 
-[サーバー構成](../server/README.md)に接続する参加者用です。サーバー用フォルダをそのままコピーせず、このフォルダを使用します。
+[Terralithを使用するサーバー構成](../server/README.md)に接続する参加者用の配布フォルダです。サーバー用フォルダをそのままコピーせず、このフォルダを使用します。
 
 ### 導入手順
 
@@ -13,6 +13,8 @@
 
 ### 構成上の注意
 
+- Biomes O’ Plenty・TerraBlender・GlitchCoreを除去し、Terralithを使用するサーバーへの接続用構成に揃えています。
+- Terralithはサーバー側で地形生成を行うため、サーバーに接続するだけならクライアントへの追加は不要です。このクライアント配布にTerralithとその専用依存ライブラリは同梱していません。ローカルで同じ地形の新規ワールドを作る場合は、TerralithとLithostitchedを別途導入してください。
 - SeasonHud、VeinMiner Hotkey、Fusionを同梱しています。
 - VeinMiner Hotkey 2.14.1は本体を必須指定しているため、VeinMinerとKotlinLangForgeも同梱しています。
 - Chunky・sparkなどのサーバー運用用MOD、構造物生成専用MODとその専用ライブラリ、RightClickHarvestとJamLibは含めていません。
@@ -35,7 +37,6 @@
 
 | Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|---|
-| Biomes O’ Plenty | 50 種以上の新バイオーム・樹木・植物を追加 | バイオーム拡張 | 両方 | `26.3.0.0.18`（beta） | [Modrinth](https://modrinth.com/mod/biomes-o-plenty/version/Vh96Z5Yo) | `BiomesOPlenty-neoforge-26.3-26.3.0.0.18.jar` |
 | Ecliptic Seasons | 二十四節気ベースの四季（天候・日照・積雪・作物変化）を追加 | 四季 | 両方 | `0.15.6` | [Modrinth](https://modrinth.com/mod/ecliptic-seasons/version/i7LAJqYh) | `EclipticSeasons-26.3-neoforge-0.15.6.jar` |
 | SeasonHud | 現在の季節を画面 HUD に表示（任意補助） | 四季（補助） | クライアント | `26.3-2.0.12` | [Modrinth](https://modrinth.com/mod/seasonhud/version/waLYnkVF) | `seasonhud-neoforge-26.3-2.0.12.jar` |
 | Sophisticated Backpacks | アップグレード可能な高機能バックパックを追加 | バックパック | 両方 | `26.3-3.26.23.2266` | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks/version/876hPUgq) | `sophisticatedbackpacks-26.3-3.26.23.2266.jar` |
@@ -93,8 +94,6 @@
 
 | Mod 名 | 依存している本体 Mod | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|
-| TerraBlender | Biomes O’ Plenty | 両方 | `26.3.0.0.9`（beta） | [Modrinth](https://modrinth.com/mod/terrablender/version/Vmc9zVfq) | `TerraBlender-neoforge-26.3-26.3.0.0.9.jar` |
-| GlitchCore | Biomes O’ Plenty | 両方 | `26.3.0.0.5`（beta） | [Modrinth](https://modrinth.com/mod/glitchcore/version/pQgy3bfh) | `GlitchCore-neoforge-26.3-26.3.0.0.5.jar` |
 | Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
 | Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
 | Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
