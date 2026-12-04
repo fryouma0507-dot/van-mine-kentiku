@@ -116,6 +116,3 @@
 | Moog’s Structure Lib | MVS - Moog’s Voyager Structures | サーバー | `3.4.2-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/moogs-structure-lib/version/DyrpWnuR) |
 | Resourceful Config | Structure Layout Optimizer | サーバー | `6.0.2` | [Modrinth](https://modrinth.com/mod/resourceful-config/version/qT3EZMil) |
 | MezzConfig | Just Enough Items (JEI) | 両方 | `0.7.1`（beta） | [Modrinth](https://modrinth.com/mod/mezzconfig/version/Y5gRtxs4) |
-# van-mine-kentiku
-# van-mine-kentiku
-# van-mine-kentiku
