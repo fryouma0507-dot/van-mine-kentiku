@@ -1,0 +1,128 @@
+## vanmine サーバー用MOD構成
+
+総RAM 8GB・同時接続約10人を想定した構成です。
+
+このディレクトリの `mods/` にある68個のJARが、サーバー用の配布内容です。
+
+`server` ブランチの `12b59b9` に含まれていた68個のMODを、内容を変更せず移設しています。
+
+### 導入手順
+
+1. Java 25とMinecraft Java Edition 26.3用のNeoForge 26.3.0.119を用意します。
+2. サーバーを停止し、ワールドと既存の設定・MODをバックアップします。
+3. 専用のサーバーディレクトリの `mods/` に、この `mods/` の全JARを配置します。旧版の同名MODを重複させないでください。
+4. 起動時は総RAM 8GBの環境で最大ヒープ `-Xmx6G` を目安にし、サーバーの `run.sh` または `run.bat` から起動します。
+
+### 構成上の注意
+
+- Athenaは描画用ですが、この版のCobbleFurniesが両側の必須依存先として指定しているため残しています。
+- JEIはサーバー側のレシピ同期にも使うため、MezzConfigとともに残しています。
+- クライアント専用のSeasonHud・VeinMiner Hotkey・Fusionは同梱していません。
+- 起動確認は移設前の同一68個構成に対するものです。移設先でのサーバー起動・接続試験は未実施です。
+
+### 対応バージョン
+
+| 項目 | バージョン |
+|---|---|
+| Minecraft | Java Edition 26.3 |
+| MODローダー | [NeoForge 26.3.0.119](https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/) |
+| Java | 25 |
+
+導入先の「両方」はサーバーとクライアントの双方、「サーバー」「クライアント」はそれぞれの導入先を示します。下表には、この配布に実際に含むMODだけを掲載しています。
+
+### 本体 Mod 一覧
+
+#### バイオーム・四季・冒険インフラ
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Biomes O’ Plenty | 50 種以上の新バイオーム・樹木・植物を追加 | バイオーム拡張 | 両方 | `26.3.0.0.18`（beta） | [Modrinth](https://modrinth.com/mod/biomes-o-plenty/version/Vh96Z5Yo) | `BiomesOPlenty-neoforge-26.3-26.3.0.0.18.jar` |
+| Ecliptic Seasons | 二十四節気ベースの四季（天候・日照・積雪・作物変化）を追加 | 四季 | 両方 | `0.15.6` | [Modrinth](https://modrinth.com/mod/ecliptic-seasons/version/i7LAJqYh) | `EclipticSeasons-26.3-neoforge-0.15.6.jar` |
+| Sophisticated Backpacks | アップグレード可能な高機能バックパックを追加 | バックパック | 両方 | `26.3-3.26.23.2266` | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks/version/876hPUgq) | `sophisticatedbackpacks-26.3-3.26.23.2266.jar` |
+| VeinMiner | つながった鉱石などを一括採掘 | 一括破壊 | サーバー（Hotkey使用クライアントにも必要） | `2.14.1` | [Modrinth](https://modrinth.com/mod/veinminer/version/6LP7NYWv) | `veinminer-neoforge-2.14.1.jar` |
+| GraveStone Mod | 死亡地点に墓を生成し持ち物を保護 | お墓 | 両方 | `neoforge-1.0.41+26.3` | [Modrinth](https://modrinth.com/mod/gravestone-mod/version/9Ns9qBAE) | `gravestone-neoforge-1.0.41+26.3.jar` |
+| Waystones | 拠点間ワープができる道標・スクロールを追加 | テレポート石 | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/waystones/version/CEfraVFf) | `waystones-neoforge-26.3-26.3.0.3.jar` |
+
+#### 建築・装飾・建築補助
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Macaw’s Furniture | 机・椅子・棚などの家具を追加 | 建築（家具） | 両方 | `3.4.2` | [Modrinth](https://modrinth.com/mod/macaws-furniture/version/uozKZar1) | `mcw-furniture-3.4.2-mc26.3neoforge.jar` |
+| Macaw’s Bridges | 木製・石製など各種の橋を追加 | 建築（外装） | 両方 | `3.1.2` | [Modrinth](https://modrinth.com/mod/macaws-bridges/version/XYmXzoYz) | `mcw-bridges-3.1.2-mc26.3neoforge.jar` |
+| Macaw’s Fences and Walls | 門・柵・壁のバリエーションを追加 | 建築（外装） | 両方 | `1.2.1` | [Modrinth](https://modrinth.com/mod/macaws-fences-and-walls/version/FqeBH5BQ) | `mcw-fences-1.2.1-mc26.3neoforge.jar` |
+| Macaw’s Roofs | 屋根材を追加 | 建築（外装） | 両方 | `2.3.2` | [Modrinth](https://modrinth.com/mod/macaws-roofs/version/BvcpY8hI) | `mcw-roofs-2.3.3-mc26.3neoforge.jar` |
+| Macaw’s Doors | ドアの種類を追加 | 建築（外装） | 両方 | `1.1.5` | [Modrinth](https://modrinth.com/mod/macaws-doors/version/E2VcPSnN) | `mcw-doors-1.1.5-mc26.3neoforge.jar` |
+| Macaw’s Windows | 窓・ブラインド・カーテンを追加 | 建築（外装） | 両方 | `2.4.3` | [Modrinth](https://modrinth.com/mod/macaws-windows/version/bR0T8isX) | `mcw-windows-2.4.3-mc26.3neoforge.jar` |
+| Macaw’s Stairs | 階段のバリエーションを追加 | 建築（外装） | 両方 | `1.0.2` | [Modrinth](https://modrinth.com/mod/macaws-stairs/version/SxwPujmc) | `mcw-stairs-1.0.2-mc26.3neoforge.jar` |
+| Macaw’s Lights and Lamps | 街灯・ランプ・照明器具を追加 | 建築（照明） | 両方 | `1.1.5` | [Modrinth](https://modrinth.com/mod/macaws-lights-and-lamps/version/qpLnrKeQ) | `mcw-lights-1.1.5-mc26.3neoforge.jar` |
+| Macaw’s Paths and Pavings | 小道・舗装ブロックを追加 | 建築（外装） | 両方 | `1.1.1` | [Modrinth](https://modrinth.com/mod/macaws-paths-and-pavings/version/hQ1wZDL5) | `mcw-paths-1.1.1-mc26.3neoforge.jar` |
+| CobbleFurnies | 部屋ごとの生活感のある家具を追加 | 建築（家具） | 両方 | `1.2.1-26.3` | [Modrinth](https://modrinth.com/mod/cobblefurnies/version/yov2fVOd) | `CobbleFurnies-NeoForge-26.3-1.2.1.jar` |
+| Fantasy’s Furniture | 中世・ファンタジー家具の本体（下記モジュール必須） | 建築（家具） | 両方 | `26.3.4` | [Modrinth](https://modrinth.com/mod/fantasy-furniture/version/fZnGGK9p) | `fantasyfurniture-26.3.4.jar` |
+| Fantasy’s Furniture - Decorations | Fantasy’s Furniture 追加装飾モジュール | 建築（家具） | 両方 | `26.3.4` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-decorations/version/IUyeevfT) | `fantasyfurniture_decorations-26.3.4.jar` |
+| Fantasy’s Furniture - Nordic | 北欧風家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-nordic/version/TjXMfXVV) | `fantasyfurniture_nordic-26.3.3.jar` |
+| Fantasy’s Furniture - Venthyr | ゴシック調家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-venthyr/version/DBwRQrJm) | `fantasyfurniture_venthyr-26.3.3.jar` |
+| Fantasy’s Furniture - Dunmer | ダークエルフ調家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-dunmer/version/jyHPSLZ1) | `fantasyfurniture_dunmer-26.3.3.jar` |
+| Fantasy’s Furniture - Bone | 骨系家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-bone/version/L43e5rsa) | `fantasyfurniture_bone-26.3.3.jar` |
+| Fantasy’s Furniture - Royal | 王室調家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-royal/version/YORw9Nwf) | `fantasyfurniture_royal-26.3.3.jar` |
+| Fantasy’s Furniture - Necrolord | ネクロ調家具モジュール | 建築（家具） | 両方 | `26.3.3` | [Modrinth](https://modrinth.com/mod/fantasys-furniture-necrolord/version/MuSYteTD) | `fantasyfurniture_necrolord-26.3.3.jar` |
+| Rechiseled | 600 種以上の装飾ブロックと接続テクスチャを追加 | 建築（建材） | 両方 | `1.2.6a-neoforge-mc26.3` | [Modrinth](https://modrinth.com/mod/rechiseled/version/63RbtVZs) | `rechiseled-1.2.6a-neoforge-mc26.3.jar` |
+| Stoneworks | バニラ石材系の建築ブロックバリエーションを追加 | 建築（建材） | 両方 | `26.3.4` | [Modrinth](https://modrinth.com/mod/stoneworks/version/5olPmMQu) | `stoneworks-v26.3.4-mc26.3.x+neoforge.jar` |
+| Diagonal Fences | フェンスの斜め接続に対応 | 建築（細部） | 両方 | `26.3.0` | [Modrinth](https://modrinth.com/mod/diagonal-fences/version/W0cmNrxC) | `diagonalfences-v26.3.0-mc26.3.x+neoforge.jar` |
+| Dawn of Time | 和風・西洋など文化様式別の建材 400 種以上を追加 | 建築（建材） | 両方 | `1.11.0` | [Modrinth](https://modrinth.com/mod/dawn-of-time/version/Kof3PABy) | `dawnoftimebuilder-neoforge-26.3-1.11.0.jar` |
+| Building Wands | 範囲設置・延長・コピペができる建築補助の杖を追加 | 建築補助 | 両方 | `3.3.2_release_neoforge_26.3` | [Modrinth](https://modrinth.com/mod/building-wands/version/LueLVy7e) | `BuildingWands_3.3.2_release_neoforge_26.3.jar` |
+| Effortless Building | 対称ミラー・壁/床/円/球の一括配置・Undo/Redo | 建築補助 | 両方 | `4.3` | [Modrinth](https://modrinth.com/mod/effortless-building/version/JblZjSyo) | `effortlessbuilding-neoforge-26.3-4.3.jar` |
+| Camera Mod | ゲーム内で写真を撮影し額縁やアルバムに飾れる | 演出・建築 | 両方 | `neoforge-1.1.10+26.3` | [Modrinth](https://modrinth.com/mod/camera-mod/version/Mgwc125T) | `camera-neoforge-1.1.10+26.3.jar` |
+
+#### 自然生成の建造物
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Explorify | バニラ調の小〜中規模建造物を追加 | 建造物 | サーバー | `v1.6.6` | [Modrinth](https://modrinth.com/mod/explorify/version/oyrAnNG8) | `Explorify v1.6.6.mod.jar` |
+| Towns and Towers | 新しい村・前哨基地・海上の船などを追加 | 建造物（村） | サーバー | `1.13.13` | [Modrinth](https://modrinth.com/mod/towns-and-towers/version/vHZIKy6e) | `t_and_t-fabric-neoforge-1.13.13.jar` |
+| ChoiceTheorem’s Overhauled Village | バイオームに適応した大規模な村・前哨基地を追加 | 建造物（村） | サーバー | `4.2.2b` | [Modrinth](https://modrinth.com/mod/ct-overhaul-village/version/lJkQTrca) | `[neoforge]ctov-26-3-4.2.2b-dev-shadow.jar` |
+| MVS - Moog’s Voyager Structures | 130 種以上のバニラ調構造物を追加 | 建造物 | サーバー | `5.1.3` | [Modrinth](https://modrinth.com/mod/moogs-voyager-structures/version/PiFoSPXI) | `MoogsVoyagerStructures-universal-1.21-5.1.3.jar` |
+| Sparse Structures | 多数の構造物 Mod 併用時の生成間隔を調整 | 建造物（最適化） | サーバー | `3.1.5` | [Modrinth](https://modrinth.com/mod/sparsestructures/version/ldvQuWyy) | `sparsestructures-neoforge-26.3-3.1.5.jar` |
+| Structure Layout Optimizer | Jigsaw 構造物の生成処理を高速化 | 建造物（最適化） | サーバー | `1.1.5+26.3-neoforge` | [Modrinth](https://modrinth.com/mod/structure-layout-optimizer/version/R4Ik6KlW) | `structure_layout_optimizer-1.1.5+26.3-neoforge.jar` |
+
+#### 軽量化・運用・収納・QoL
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| FerriteCore | メモリ使用量を削減 | 軽量化 | 両方 | `9.0.0-neoforge` | [Modrinth](https://modrinth.com/mod/ferrite-core/version/LtVvw4uS) | `ferritecore-9.0.0-neoforge.jar` |
+| Clumps | 経験値オーブを統合してエンティティ負荷を軽減 | 軽量化 | 両方 | `26.3.2` | [Modrinth](https://modrinth.com/mod/clumps/version/kV095inH) | `Clumps-neoforge-26.3-26.3.2.jar` |
+| Alternate Current | レッドストーン回路の計算を最適化 | 軽量化 | サーバー | `neoforge-mc26.3-1.9.0` | [Modrinth](https://modrinth.com/mod/alternate-current/version/wmoZzY3I) | `alternate_current-mc26.3-1.9.0.jar` |
+| Packet Fixer | ネットワークパケットサイズ超過エラーを回避 | 通信安定 | 両方 | `3.3.7` | [Modrinth](https://modrinth.com/mod/packet-fixer/version/Fq2YuqLr) | `PacketFixer-neoforge-3.3.7.jar` |
+| Chunky | チャンクの事前生成による探索ラグ軽減 | 運用 | サーバー | `1.5.66` | [Modrinth](https://modrinth.com/mod/chunky/version/sDFaDSkE) | `Chunky-NeoForge-1.5.66.jar` |
+| spark | TPS・メモリ負荷の原因調査用プロファイラ | 運用・計測 | サーバー | `1.10.187-neoforge` | [Modrinth](https://modrinth.com/mod/spark/version/HwHxykP9) | `spark-1.10.187-neoforge.jar` |
+| Just Enough Items (JEI) | アイテム一覧・クラフトレシピ確認 UI | QoL | 両方 | `31.24.0.132`（beta） | [Modrinth](https://modrinth.com/mod/jei/version/Hod891eG) | `jei-26.3-neoforge-31.24.0.132.jar` |
+| Nature’s Compass | 指定バイオームの方角を探せるコンパスを追加 | 探索 | 両方 | `26.3-3.3.1-neoforge` | [Modrinth](https://modrinth.com/mod/natures-compass/version/PijZPpB6) | `NaturesCompass-26.3-3.3.1-neoforge.jar` |
+| Explorer’s Compass | 指定建造物の方角を探せるコンパスを追加 | 探索 | 両方 | `26.3-3.3.2-neoforge` | [Modrinth](https://modrinth.com/mod/explorers-compass/version/MhLYpmvJ) | `ExplorersCompass-26.3-3.3.2-neoforge.jar` |
+| Sophisticated Storage | アップグレード可能なチェスト・樽を追加 | 収納 | 両方 | `26.3-1.5.137.2257` | [Modrinth](https://modrinth.com/mod/sophisticated-storage/version/pvCYPOBR) | `sophisticatedstorage-26.3-1.5.137.2257.jar` |
+| Storage Drawers | 建材などの大量保管に向く引き出し収納を追加 | 収納 | 両方 | `26.3.0.2+neoforge` | [Modrinth](https://modrinth.com/mod/storagedrawers/version/AOJN7xlI) | `StorageDrawers-neoforge-26.3.0.2.jar` |
+| RightClickHarvest | 右クリックで農作物の収穫＋植え直しが可能（要 JamLib） | 農業 QoL | サーバー | `4.7.2+26.3.x` | [Modrinth](https://modrinth.com/mod/rightclickharvest/version/HwXYd6F2) | `rightclickharvest-neoforge-4.7.2-26.3.x.jar` |
+
+---
+
+### 前提ライブラリ（lib）一覧
+
+| Mod 名 | 依存している本体 Mod | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|
+| TerraBlender | Biomes O’ Plenty | 両方 | `26.3.0.0.9`（beta） | [Modrinth](https://modrinth.com/mod/terrablender/version/Vmc9zVfq) | `TerraBlender-neoforge-26.3-26.3.0.0.9.jar` |
+| GlitchCore | Biomes O’ Plenty | 両方 | `26.3.0.0.5`（beta） | [Modrinth](https://modrinth.com/mod/glitchcore/version/pQgy3bfh) | `GlitchCore-neoforge-26.3-26.3.0.0.5.jar` |
+| Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
+| Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
+| Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
+| KotlinLangForge | VeinMiner、VeinMiner Hotkey | 両方（Hotkey なしならサーバー） | `2.20.1-k2.5.0-3.1+neoforge` | [Modrinth](https://modrinth.com/mod/kotlin-lang-forge/version/JKB9DXEq) | `KotlinLangForge-2.20.1-k2.5.0-3.1+neoforge.jar` |
+| Cloth Config API | Building Wands | 両方 | `26.3.161+neoforge` | [Modrinth](https://modrinth.com/mod/cloth-config/version/KWfYVFYi) | `cloth-config-neoforge-26.3.161.jar` |
+| Architectury API | CobbleFurnies | 両方 | `22.1.7+neoforge` | [Modrinth](https://modrinth.com/mod/architectury-api/version/qsquQ3dx) | `architectury-neoforge-22.1.7.jar` |
+| Athena | CobbleFurnies | 両方 | `4.7.5` | [Modrinth](https://modrinth.com/mod/athena-ctm/version/PF9u2PLP) | `athena-4.7.5.jar` |
+| ApexCore | Fantasy’s Furniture | 両方 | `26.3.4` | [Modrinth](https://modrinth.com/mod/apexcore/version/1t3jBUFM) | `apexcore-26.3.4.jar` |
+| SuperMartijn642’s Core Lib | Rechiseled | 両方 | `1.1.26d-neoforge-mc26.3` | [Modrinth](https://modrinth.com/mod/supermartijn642s-core-lib/version/vAR7QKK7) | `supermartijn642corelib-1.1.26d-neoforge-mc26.3.jar` |
+| SuperMartijn642’s Config Lib | Rechiseled | 両方 | `1.1.8-neoforge-mc26.3` | [Modrinth](https://modrinth.com/mod/supermartijn642s-config-lib/version/FWhB6iGJ) | `supermartijn642configlib-1.1.8-neoforge-mc26.3.jar` |
+| Puzzles Lib | Stoneworks、Diagonal Fences | 両方 | `26.3.19` | [Modrinth](https://modrinth.com/mod/puzzles-lib/version/CgGKiu2a) | `puzzleslib-v26.3.19-mc26.3.x+neoforge.jar` |
+| Cristel Lib | Towns and Towers | サーバー | `neoforge-26.3-3.1.13` | [Modrinth](https://modrinth.com/mod/cristel-lib/version/v197aEhs) | `cristellib-neoforge-26.3-3.1.13.jar` |
+| Lithostitched | ChoiceTheorem’s Overhauled Village | サーバー | `2.0.6-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/lithostitched/version/sQznZoKs) | `lithostitched-2.0.6-neoforge-26.3.jar` |
+| Moog’s Structure Lib | MVS - Moog’s Voyager Structures | サーバー | `3.4.2-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/moogs-structure-lib/version/DyrpWnuR) | `MoogsStructureLib-neoforge-26.3-3.4.2.jar` |
+| Resourceful Config | Structure Layout Optimizer | サーバー | `6.0.2` | [Modrinth](https://modrinth.com/mod/resourceful-config/version/qT3EZMil) | `ResourcefulConfig-6.0.2.jar` |
+| MezzConfig | Just Enough Items (JEI) | 両方 | `0.7.1`（beta） | [Modrinth](https://modrinth.com/mod/mezzconfig/version/Y5gRtxs4) | `mezz_config-26.3-neoforge-0.7.1-standalone.jar` |
+| JamLib | RightClickHarvest | サーバー（この配布構成ではRightClickHarvest用） | `2.3.3+26.3.x` | [Modrinth](https://modrinth.com/mod/jamlib/version/jYhMgSZR) | `jamlib-neoforge-2.3.3-26.3.x.jar` |
