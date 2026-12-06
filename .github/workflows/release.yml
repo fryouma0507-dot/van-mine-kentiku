@@ -20,17 +20,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Create and verify distribution ZIPs
+      - name: Create and verify distribution archives
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist
-          for side in server client; do
-            test -f "$side/README.md"
-            test -n "$(find "$side/mods" -maxdepth 1 -name '*.jar' -print -quit)"
-            git archive --format=zip --output="dist/vanmine-$side.zip" HEAD "$side/"
-            unzip -t "dist/vanmine-$side.zip"
-          done
+          test -f "server/README.md"
+          test -n "$(find "server/mods" -maxdepth 1 -name '*.jar' -print -quit)"
+          git archive --format=tar HEAD server/ | xz -T0 -6 -c > "dist/vanmine-server.tar.xz"
+          tar -tJf "dist/vanmine-server.tar.xz" > /dev/null
+
+          test -f "client/README.md"
+          test -n "$(find "client/mods" -maxdepth 1 -name '*.jar' -print -quit)"
+          git archive --format=zip --output="dist/vanmine-client.zip" HEAD client/
+          unzip -t "dist/vanmine-client.zip"
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -53,8 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          for side in server client; do
-            git archive --format=zip --output="dist/vanmine-$side.zip" HEAD "$side/"
-          done
-          gh release create "$RELEASE_TAG" dist/vanmine-server.zip dist/vanmine-client.zip \
+          git archive --format=tar HEAD server/ | xz -T0 -6 -c > "dist/vanmine-server.tar.xz"
+          git archive --format=zip --output="dist/vanmine-client.zip" HEAD client/
+          gh release create "$RELEASE_TAG" dist/vanmine-server.tar.xz dist/vanmine-client.zip \
             --verify-tag --title "$RELEASE_TAG" --generate-notes

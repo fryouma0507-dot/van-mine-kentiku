@@ -76,7 +76,7 @@ vanmineサーバーに参加するために、NeoForge（MODを読み込むた�
 ## 5. クライアント用MODをダウンロード・解凍する
 
 1. [vanmineの最新リリース](https://github.com/fryouma0507-dot/van-mine-kentiku/releases/latest)を開きます。
-2. 「Assets」から **`vanmine-client.zip`** をダウンロードします。`vanmine-server.zip` や `Source code (zip)` は選択しません。
+2. 「Assets」から **`vanmine-client.zip`** をダウンロードします。`vanmine-server.tar.xz` や `Source code (zip)` は選択しません。
 3. ダウンロードしたZIPを解凍します。
 
 | OS | 解凍方法 |

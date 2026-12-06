@@ -23,18 +23,18 @@ Croptopia・Farmer’s Delight 26 Neo Ver・Tectonic・Formations Overworld・[W
 
 ### ネザー・エンドの追加（2026-12-06）
 
-Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加しました。前提ライブラリとクライアント必須MODの追加はありません。その後、一括破壊MODをVeinMiner系からLiteminer（`4.5.2+26.3`＋前提のAmber・Konfig）へ差し替えています。現在はサーバー81 JAR・クライアント56 JARです。[追加一覧・クライアント要件・既存ディメンションの注意](../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。対象ワールドの削除・リセット・起動検証は実施していません。一括破壊MOD差し替えを含む最新構成は v1.3.0 のZIPに含まれます。
+Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加しました。前提ライブラリとクライアント必須MODの追加はありません。その後、一括破壊MODをVeinMiner系からLiteminer（`4.5.2+26.3`＋前提のAmber・Konfig）へ差し替えています。現在はサーバー81 JAR・クライアント56 JARです。[追加一覧・クライアント要件・既存ディメンションの注意](../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。対象ワールドの削除・リセット・起動検証は実施していません。一括破壊MOD差し替えおよびサーバー側 `tar.xz` 化を含む最新構成は `v1.3.1` の配布アーカイブに含まれます。
 
-### ZIPのダウンロード
+### 配布アーカイブのダウンロード
 
-[Releases](https://github.com/fryouma0507-dot/van-mine-kentiku/releases)で、必要な用途のZIPをダウンロードしてください。初回リリースを公開するまではZIPは表示されません。
+[Releases](https://github.com/fryouma0507-dot/van-mine-kentiku/releases)で、必要な用途のファイルをダウンロードしてください。初回リリースを公開するまではファイルは表示されません。
 
-| ファイル | 内容 |
-|---|---|
-| `vanmine-server.zip` | `server/README.md`・`server/mods/`・`server/config/` |
-| `vanmine-client.zip` | `client/` 一式（README・画像付き導入手順・画像・MOD） |
+| ファイル | 形式 | 内容 |
+|---|---|---|
+| `vanmine-server.tar.xz` | tar.xz | `server/README.md`・`server/mods/`・`server/config/` |
+| `vanmine-client.zip` | ZIP | `client/` 一式（README・画像付き導入手順・画像・MOD） |
 
-解凍後、用途に対応する `mods/` の中身を導入先へコピーします。サーバー用は同梱の `config/clifftree.json` もコピーします。GitHubが自動表示する `Source code (zip)` はリポジトリ全体なので、上記の用途別ZIPを選択してください。
+展開後、用途に対応する `mods/` の中身を導入先へコピーします。サーバー用は `tar -xf vanmine-server.tar.xz` 等で展開し、同梱の `config/clifftree.json` もコピーします。GitHubが自動表示する `Source code (zip)` はリポジトリ全体なので、上記の用途別アーカイブを選択してください。
 
 ### 管理者向け：リリースの作成
 
@@ -48,17 +48,17 @@ Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加し�
    git push origin v1.0.0
    ```
 
-3. GitHub Actionsが2つのZIPを検査し、タグ名のGitHub Releaseを作成してZIPを添付します。
+3. GitHub Actionsが2つのアーカイブを検査し、タグ名のGitHub Releaseを作成して添付します。
 
-`main` へのpush・プルリクエスト・Actions画面の `Run workflow` ではZIPの生成と検査だけを実行し、リリースは公開しません。公開にはタグのpushが必要です。追加のSecret登録は不要で、GitHub標準のトークンを使います。
+`main` へのpush・プルリクエスト・Actions画面の `Run workflow` ではアーカイブの生成と検査だけを実行し、リリースは公開しません。公開にはタグのpushが必要です。追加のSecret登録は不要で、GitHub標準のトークンを使います。
 
-同じタグのReleaseがすでに存在すると公開処理は失敗します。配布内容を更新するときは、新しいタグを作成してください。この処理はZIPの整合性を検査するもので、Minecraftの起動・接続は検査しません。
+同じタグのReleaseがすでに存在すると公開処理は失敗します。配布内容を更新するときは、新しいタグを作成してください。この処理はアーカイブの整合性を検査するもので、Minecraftの起動・接続は検査しません。
 
 ### 配布・更新方針
 
 - 各用途の `mods/` にある全JARを、対応するMinecraft環境の `mods/` に配置してください。両方のフォルダを混ぜないでください。
 - 共通MODも各ディレクトリに配置し、それぞれ単独でコピーできる構成にしています。共通MODの更新時は両側のバージョンを揃え、各READMEも更新します。
-- ZIPで配布する場合は、`server/` と `client/` を個別に圧縮します。Minecraft本体、NeoForge、Java、サーバー起動スクリプト、ワールド、その他の個別設定はこのリポジトリに含みません。CliffTreeの無効化設定のみ `server/config/` に同梱します。
+- 配布アーカイブは、`server/`（`tar.xz`）と `client/`（`ZIP`）を個別に圧縮します。Minecraft本体、NeoForge、Java、サーバー起動スクリプト、ワールド、その他の個別設定はこのリポジトリに含みません。CliffTreeの無効化設定のみ `server/config/` に同梱します。
 - 旧 `server` ブランチの `12b59b9` にある配布内容を `server/` に移設後、地形生成MODをTerralithへ差し替えています。旧ブランチは削除済みで、配布内容は `main` 内で管理します。
 
 ### 検証状況
