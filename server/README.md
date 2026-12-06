@@ -2,18 +2,26 @@
 
 総RAM 8GB・同時接続約10人を想定した構成です。
 
-このディレクトリの `mods/` にある66個のJARが、サーバー用の配布内容です。
+このディレクトリの `mods/` にある80個のJARが、サーバー用の配布内容です。
 
-旧 `server` ブランチの `12b59b9` から移設した構成を基に、Biomes O’ PlentyをTerralithへ差し替えています。旧構成専用のTerraBlenderとGlitchCoreも除去し、JAR数は66個です。
+旧 `server` ブランチの `12b59b9` から移設した構成を基に、Biomes O’ PlentyをTerralithへ差し替えています。旧構成専用のTerraBlenderとGlitchCoreも除去し、今回、料理・地形・構造物の本体9件と前提3件を追加し、その後Incendium Legacy・Nullscapeの2件も追加し、JAR数は80個です。
 
 ### 導入手順
 
 1. Java 25とMinecraft Java Edition 26.3用のNeoForge 26.3.0.119を用意します。
 2. サーバーを停止し、ワールドと既存の設定・MODをバックアップします。
 3. 専用のサーバーディレクトリの `mods/` に、この `mods/` の全JARを配置します。旧版の同名MODを重複させないでください。
-4. 起動時は総RAM 8GBの環境で最大ヒープ `-Xmx6G` を目安にし、サーバーの `run.sh` または `run.bat` から起動します。
+4. 同梱の `config/clifftree.json` をサーバーの `config/clifftree.json` へコピーします。Sky Biomesを無効化する設定です。既存の同名設定がある場合は内容を確認して統合してください。
+5. 起動時は総RAM 8GBの環境で最大ヒープ `-Xmx6G` を目安にし、サーバーの `run.sh` または `run.bat` から起動します。
 
 ### 構成上の注意
+
+- Incendium Legacy・Nullscapeをサーバーのみへ追加しました。追加の前提・参加者側MODは不要です。[追加記録と既存ディメンションの注意](../../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。Incendiumはアルファ版で、導入後の起動・生成は未確認です。
+
+- 今回の追加は本体9件・前提3件です。追加一覧と未確認事項は[今回の追加記録](../../../doc/materials/implementation/mod-additions-2026-12-06.hm.md)を参照してください。
+- `config/clifftree.json` はSky Biomesと代替パノラマを無効化します。地上バイオームの空色・雲色などの変更は残り、空の演出すべてを無効化した設定ではありません。
+- qraftyfiedは26.3通常版を配置しています。Terralith専用版は未確認です。Geophilic・CliffTree・Terralithの生成定義の共存も未検証です。
+- Tectonic・CliffTreeの必須Apollib、Formations Overworldの必須Formations、Croptopiaの必須EpheroLibを追加しています。
 
 - Athenaは描画用ですが、この版のCobbleFurniesが両側の必須依存先として指定しているため残しています。
 - JEIはサーバー側のレシピ同期にも使うため、MezzConfigとともに残しています。
@@ -35,6 +43,29 @@
 導入先の「両方」はサーバーとクライアントの双方、「サーバー」「クライアント」はそれぞれの導入先を示します。下表には、この配布に実際に含むMODだけを掲載しています。
 
 ### 本体 Mod 一覧
+
+#### 今回追加したネザー・エンド改変
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Incendium Legacy | ネザーの地形・バイオーム・構造物・攻略要素を改変 | ネザー・エンド | サーバー | `5.5.4+26.3`（alpha） | [Modrinth](https://modrinth.com/mod/incendium/version/D4vWUd23) | `Incendium_26.3_v5.5.4+26.3.jar` |
+| Nullscape | エンドの島の形状・高度差・バイオームを改変 | ネザー・エンド | サーバー | `2.0.1+26.3` | [Modrinth](https://modrinth.com/mod/nullscape/version/79OyFQtd) | `Nullscape_26.3_v2.0.1+26.3.jar` |
+
+
+#### 今回追加した料理・地形・構造物
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Farmer’s Delight 26 Neo Ver | 農業・調理の拡張（非公式移植） | 料理・農業 | 両方 | `1.3.3-fix10` | [配布元](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-26-neo-ver/files/9840462) | `FarmersDelight-26.3-1.3.3-fix10.jar` |
+| Geophilic | 倒木・低木・岩など植生と小景観の改変 | 地形・植生 | サーバー | `3.7` | [配布元](https://modrinth.com/mod/geophilic/version/5kFV8CEz) | `Geophilic v3.7.mod.jar` |
+| Immersive Structures | 地域に合った建物の追加 | 構造物 | サーバー | `2.4.0` | [配布元](https://modrinth.com/mod/immersive-structures/version/meT7k7Eq) | `[neoforge]imst-26.3-2.4.0.jar` |
+| CliffTree | 自然なバイオーム・海岸・河床・洞窟の改変 | 地形・植生 | サーバー | `4.0.3` | [配布元](https://modrinth.com/mod/clifftree/version/upXJw45f) | `clifftree-4.0.3-neoforge-26.3.jar` |
+| Croptopia | 作物・果樹・料理の追加 | 料理・農業 | 両方 | `4.3.3` | [配布元](https://www.curseforge.com/minecraft/mc-mods/croptopia/files/9636330) | `croptopia-neoforge-26.3-4.3.3.jar` |
+| Formations Overworld | 小屋・遺構・荷車などの追加 | 構造物 | サーバー | `1.0.5+c` | [配布元](https://modrinth.com/mod/formations-overworld/version/jRPqlunS) | `formationsoverworld-1.0.5c-mc1.21+.jar` |
+| qraftyfied: STRUCTURES | 農場・風車・遺跡などの追加 | 構造物 | サーバー | `13.0.0-26.3` | [配布元](https://modrinth.com/mod/qraftyfied/version/cpRes8NL) | `qraftyfied-13.0.0-26.3.jar` |
+| Tectonic | 山脈・大陸・海の地形改変 | 地形・植生 | サーバー | `3.0.32` | [配布元](https://modrinth.com/mod/tectonic/version/tzhzB8SC) | `tectonic-3.0.32-neoforge-26.3.jar` |
+| [W] WildCamps | 放棄された野営地の追加 | 構造物 | サーバー | `1.0.1` | [配布元](https://modrinth.com/mod/w-wildcamps/version/rGGdLW52) | `wildcamps-(neoforge)-1.0.1-(26.3).jar` |
+
 
 #### バイオーム・四季・冒険インフラ
 
@@ -111,6 +142,9 @@
 
 | Mod 名 | 依存している本体 Mod | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|
+| Apollib | Tectonic、CliffTree | サーバー | `1.2.5` | [配布元](https://modrinth.com/mod/apollib/version/q0qHjnsK) | `apollib-1.2.5-neoforge-26.3.jar` |
+| EpheroLib | Croptopia | 両方 | `1.3.0` | [配布元](https://www.curseforge.com/minecraft/mc-mods/epherolib/files/8913865) | `epherolib-neoforge-26.3-1.3.0.jar` |
+| Formations | Formations Overworld | サーバー | `1.0.4` | [配布元](https://modrinth.com/mod/formations/version/WVoUF8Uf) | `formations-1.0.4-neoforge-mc26.3.jar` |
 | Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
 | Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
 | Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
@@ -123,7 +157,7 @@
 | SuperMartijn642’s Config Lib | Rechiseled | 両方 | `1.1.8-neoforge-mc26.3` | [Modrinth](https://modrinth.com/mod/supermartijn642s-config-lib/version/FWhB6iGJ) | `supermartijn642configlib-1.1.8-neoforge-mc26.3.jar` |
 | Puzzles Lib | Stoneworks、Diagonal Fences | 両方 | `26.3.19` | [Modrinth](https://modrinth.com/mod/puzzles-lib/version/CgGKiu2a) | `puzzleslib-v26.3.19-mc26.3.x+neoforge.jar` |
 | Cristel Lib | Towns and Towers | サーバー | `neoforge-26.3-3.1.13` | [Modrinth](https://modrinth.com/mod/cristel-lib/version/v197aEhs) | `cristellib-neoforge-26.3-3.1.13.jar` |
-| Lithostitched | Terralith、ChoiceTheorem’s Overhauled Village | サーバー | `2.0.6-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/lithostitched/version/sQznZoKs) | `lithostitched-2.0.6-neoforge-26.3.jar` |
+| Lithostitched | Terralith、ChoiceTheorem’s Overhauled Village、CliffTree | サーバー | `2.0.6-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/lithostitched/version/sQznZoKs) | `lithostitched-2.0.6-neoforge-26.3.jar` |
 | Moog’s Structure Lib | MVS - Moog’s Voyager Structures | サーバー | `3.4.2-neoforge-26.3` | [Modrinth](https://modrinth.com/mod/moogs-structure-lib/version/DyrpWnuR) | `MoogsStructureLib-neoforge-26.3-3.4.2.jar` |
 | Resourceful Config | Structure Layout Optimizer | サーバー | `6.0.2` | [Modrinth](https://modrinth.com/mod/resourceful-config/version/qT3EZMil) | `ResourcefulConfig-6.0.2.jar` |
 | MezzConfig | Just Enough Items (JEI) | 両方 | `0.7.1`（beta） | [Modrinth](https://modrinth.com/mod/mezzconfig/version/Y5gRtxs4) | `mezz_config-26.3-neoforge-0.7.1-standalone.jar` |

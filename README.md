@@ -15,16 +15,26 @@ Minecraft Java Edition 26.3 / NeoForge 26.3.0.119 / Java 25用のMOD構成です
 
 Biomes O’ Plentyと、その専用ライブラリのTerraBlender・GlitchCoreを両側の配布から除去しています。参加者用クライアントにはTerralithを同梱していません。ローカルで同じ地形の新規ワールドを作る用途は、このクライアント配布の対象外です。
 
+### 今回追加したMOD（2026-12-06）
+
+Croptopia・Farmer’s Delight 26 Neo Ver・Tectonic・Formations Overworld・[W] WildCamps・Immersive Structures・qraftyfied・Geophilic・CliffTreeと、必須前提3件を配置しています。[追加一覧・設定・未確認事項](../../doc/materials/implementation/mod-additions-2026-12-06.hm.md)を参照してください。
+
+`server/config/clifftree.json` をサーバーの同じパスにコピーすると、空の特殊バイオームを無効化します。空色・雲色などの全演出を無効化するものではありません。起動・接続・生成の確認は未実施です。今回の変更は v1.2.0 のZIPに含まれます。
+
+### ネザー・エンドの追加（2026-12-06）
+
+Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加しました。前提ライブラリとクライアント必須MODの追加はありません。現在はサーバー80 JAR・クライアント56 JARです。[追加一覧・クライアント要件・既存ディメンションの注意](../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。対象ワールドの削除・リセット・起動検証は実施していません。
+
 ### ZIPのダウンロード
 
 [Releases](https://github.com/fryouma0507-dot/van-mine-kentiku/releases)で、必要な用途のZIPをダウンロードしてください。初回リリースを公開するまではZIPは表示されません。
 
 | ファイル | 内容 |
 |---|---|
-| `vanmine-server.zip` | `server/README.md` と `server/mods/` |
+| `vanmine-server.zip` | `server/README.md`・`server/mods/`・`server/config/` |
 | `vanmine-client.zip` | `client/` 一式（README・画像付き導入手順・画像・MOD） |
 
-解凍後、用途に対応する `mods/` の中身を導入先へコピーします。GitHubが自動表示する `Source code (zip)` はリポジトリ全体なので、上記の用途別ZIPを選択してください。
+解凍後、用途に対応する `mods/` の中身を導入先へコピーします。サーバー用は同梱の `config/clifftree.json` もコピーします。GitHubが自動表示する `Source code (zip)` はリポジトリ全体なので、上記の用途別ZIPを選択してください。
 
 ### 管理者向け：リリースの作成
 
@@ -48,10 +58,12 @@ Biomes O’ Plentyと、その専用ライブラリのTerraBlender・GlitchCore�
 
 - 各用途の `mods/` にある全JARを、対応するMinecraft環境の `mods/` に配置してください。両方のフォルダを混ぜないでください。
 - 共通MODも各ディレクトリに配置し、それぞれ単独でコピーできる構成にしています。共通MODの更新時は両側のバージョンを揃え、各READMEも更新します。
-- ZIPで配布する場合は、`server/` と `client/` を個別に圧縮します。Minecraft本体、NeoForge、Java、サーバー起動スクリプト、ワールド、個別設定はこのリポジトリに含みません。
+- ZIPで配布する場合は、`server/` と `client/` を個別に圧縮します。Minecraft本体、NeoForge、Java、サーバー起動スクリプト、ワールド、その他の個別設定はこのリポジトリに含みません。CliffTreeの無効化設定のみ `server/config/` に同梱します。
 - 旧 `server` ブランチの `12b59b9` にある配布内容を `server/` に移設後、地形生成MODをTerralithへ差し替えています。旧ブランチは削除済みで、配布内容は `main` 内で管理します。
 
 ### 検証状況
 
-現在のJAR数はサーバー用66個・クライアント用53個です。過去のサーバー起動完了ログは、Biomes O’ Plentyを含む旧構成に対するものです。
+現在のJAR数はサーバー用80個・クライアント用56個です。過去のサーバー起動完了ログは、Biomes O’ Plentyを含む旧構成に対するものです。
 今回の変更では、Terralithの配布元とのファイル照合、Lithostitchedの依存条件、残したMODの必須依存先の同梱、両側のREADME一覧と実ファイルの一致を確認しています。Terralith差し替え後の起動・ワールド生成・サーバー接続は確認していません。
+
+今回追加分は、配布ファイルの整合性・必須依存の同梱・README一覧との一致を静的に確認しています。追加後の実機動作は未確認です。

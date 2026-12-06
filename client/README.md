@@ -1,6 +1,6 @@
 ## vanmine クライアント用MOD構成
 
-このディレクトリの `mods/` にある53個のJARが、クライアント用の配布内容です。
+このディレクトリの `mods/` にある56個のJARが、クライアント用の配布内容です。
 
 [Terralithを使用するサーバー構成](../server/README.md)に接続する参加者用の配布フォルダです。サーバー用フォルダをそのままコピーせず、このフォルダを使用します。
 
@@ -14,6 +14,10 @@
 4. NeoForgeのプロファイルで起動し、サーバーへ接続します。接続先アドレスは管理者に確認してください。
 
 ### 構成上の注意
+
+- サーバーへ追加したIncendium Legacy・Nullscapeについて、クライアント側の必須追加MODはありません。任意のSparklesリソースパックは同梱していません。[追加記録](../../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を参照してください。
+
+- 今回はCroptopia・Farmer’s Delight 26 Neo Ver・EpheroLibの3件を追加しています。地形・構造物生成の追加MODはサーバー側のみです。[今回の追加記録](../../../doc/materials/implementation/mod-additions-2026-12-06.hm.md)を参照してください。
 
 - Biomes O’ Plenty・TerraBlender・GlitchCoreを除去し、Terralithを使用するサーバーへの接続用構成に揃えています。
 - Terralithはサーバー側で地形生成を行うため、サーバーに接続するだけならクライアントへの追加は不要です。このクライアント配布にTerralithとその専用依存ライブラリは同梱していません。ローカルで同じ地形の新規ワールドを作る場合は、TerralithとLithostitchedを別途導入してください。
@@ -34,6 +38,14 @@
 導入先の「両方」はサーバーとクライアントの双方、「サーバー」「クライアント」はそれぞれの導入先を示します。下表には、この配布に実際に含むMODだけを掲載しています。
 
 ### 本体 Mod 一覧
+
+#### 今回追加した料理・地形・構造物
+
+| Mod 名 | 概要 | 枠 | 導入先 | バージョン | 配布リンク | ファイル名 |
+|---|---|---|---|---|---|---|
+| Farmer’s Delight 26 Neo Ver | 農業・調理の拡張（非公式移植） | 料理・農業 | 両方 | `1.3.3-fix10` | [配布元](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-26-neo-ver/files/9840462) | `FarmersDelight-26.3-1.3.3-fix10.jar` |
+| Croptopia | 作物・果樹・料理の追加 | 料理・農業 | 両方 | `4.3.3` | [配布元](https://www.curseforge.com/minecraft/mc-mods/croptopia/files/9636330) | `croptopia-neoforge-26.3-4.3.3.jar` |
+
 
 #### バイオーム・四季・冒険インフラ
 
@@ -96,6 +108,7 @@
 
 | Mod 名 | 依存している本体 Mod | 導入先 | バージョン | 配布リンク | ファイル名 |
 |---|---|---|---|---|---|
+| EpheroLib | Croptopia | 両方 | `1.3.0` | [配布元](https://www.curseforge.com/minecraft/mc-mods/epherolib/files/8913865) | `epherolib-neoforge-26.3-1.3.0.jar` |
 | Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
 | Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
 | Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
