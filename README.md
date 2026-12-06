@@ -7,6 +7,8 @@ Minecraft Java Edition 26.3 / NeoForge 26.3.0.119 / Java 25用のMOD構成です
 | サーバー管理者 | `server/mods/` | [サーバー用README](server/README.md) |
 | 参加者 | `client/mods/` | [クライアント用README](client/README.md) |
 
+参加者向けの操作手順は、[画像付きのクライアントMOD導入手順](client/client-installation.hm.md)を参照してください。
+
 ### 現在の地形生成構成
 
 サーバー側はBiomes O’ Plentyから **Terralith 2.6.5（Minecraft 26.3用）** に差し替えています。必須のLithostitched 2.0.6は同梱済みです。Terralithはサーバーへの導入だけで地形を生成します。
@@ -20,7 +22,7 @@ Biomes O’ Plentyと、その専用ライブラリのTerraBlender・GlitchCore�
 | ファイル | 内容 |
 |---|---|
 | `vanmine-server.zip` | `server/README.md` と `server/mods/` |
-| `vanmine-client.zip` | `client/README.md` と `client/mods/` |
+| `vanmine-client.zip` | `client/` 一式（README・画像付き導入手順・画像・MOD） |
 
 解凍後、用途に対応する `mods/` の中身を導入先へコピーします。GitHubが自動表示する `Source code (zip)` はリポジトリ全体なので、上記の用途別ZIPを選択してください。
 
