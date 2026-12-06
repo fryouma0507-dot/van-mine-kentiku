@@ -2,9 +2,9 @@
 
 総RAM 8GB・同時接続約10人を想定した構成です。
 
-このディレクトリの `mods/` にある80個のJARが、サーバー用の配布内容です。
+このディレクトリの `mods/` にある81個のJARが、サーバー用の配布内容です。
 
-旧 `server` ブランチの `12b59b9` から移設した構成を基に、Biomes O’ PlentyをTerralithへ差し替えています。旧構成専用のTerraBlenderとGlitchCoreも除去し、今回、料理・地形・構造物の本体9件と前提3件を追加し、その後Incendium Legacy・Nullscapeの2件も追加し、JAR数は80個です。
+旧 `server` ブランチの `12b59b9` から移設した構成を基に、Biomes O’ PlentyをTerralithへ差し替えています。旧構成専用のTerraBlenderとGlitchCoreも除去し、今回、料理・地形・構造物の本体9件と前提3件を追加し、その後Incendium Legacy・Nullscapeの2件を追加し、一括破壊MODをVeinMiner系からLiteminer（＋Amber・Konfig）へ差し替えた結果、JAR数は81個です。
 
 ### 導入手順
 
@@ -25,7 +25,7 @@
 
 - Athenaは描画用ですが、この版のCobbleFurniesが両側の必須依存先として指定しているため残しています。
 - JEIはサーバー側のレシピ同期にも使うため、MezzConfigとともに残しています。
-- クライアント専用のSeasonHud・VeinMiner Hotkey・Fusionは同梱していません。
+- クライアント専用のSeasonHud・Fusionは同梱していません。
 - Terralith 2.6.5はサーバー側に導入しています。必須のLithostitched 1.8.0以上に対し、2.0.6を同梱しています。
 - Terralithは新規ワールドへの導入を推奨します。既存ワールドへの追加や導入後の取り外しは避けてください。Biomes O’ Plentyのブロックを使用した既存ワールドも、そのまま移行できるとは限りません。[Terralith公式の注意事項](https://modrinth.com/mod/terralith)
 - Biomes O’ Plentyと専用ライブラリのTerraBlender・GlitchCoreは、両側の配布から除去しています。
@@ -74,7 +74,7 @@
 | Terralith | バニラのブロックで約100のバイオームと多彩な地形を追加 | バイオーム・地形改変 | サーバー | `2.6.5+26.3` | [Modrinth](https://modrinth.com/mod/terralith/version/GpiePbRq) | `Terralith_v2.6.5+26.3-neoforge.jar` |
 | Ecliptic Seasons | 二十四節気ベースの四季（天候・日照・積雪・作物変化）を追加 | 四季 | 両方 | `0.15.6` | [Modrinth](https://modrinth.com/mod/ecliptic-seasons/version/i7LAJqYh) | `EclipticSeasons-26.3-neoforge-0.15.6.jar` |
 | Sophisticated Backpacks | アップグレード可能な高機能バックパックを追加 | バックパック | 両方 | `26.3-3.26.23.2266` | [Modrinth](https://modrinth.com/mod/sophisticated-backpacks/version/876hPUgq) | `sophisticatedbackpacks-26.3-3.26.23.2266.jar` |
-| VeinMiner | つながった鉱石などを一括採掘 | 一括破壊 | サーバー（Hotkey使用クライアントにも必要） | `2.14.1` | [Modrinth](https://modrinth.com/mod/veinminer/version/6LP7NYWv) | `veinminer-neoforge-2.14.1.jar` |
+| Liteminer | キー長押し＋ホイール切替で鉱石・原木・一般ブロックや各種形状を一括破壊（要 Amber・Konfig） | 一括破壊 | 両方 | `4.5.2+26.3` | [Modrinth](https://modrinth.com/mod/liteminer/version/P7DfaurH) | `liteminer-neoforge-4.5.2+26.3.jar` |
 | GraveStone Mod | 死亡地点に墓を生成し持ち物を保護 | お墓 | 両方 | `neoforge-1.0.41+26.3` | [Modrinth](https://modrinth.com/mod/gravestone-mod/version/9Ns9qBAE) | `gravestone-neoforge-1.0.41+26.3.jar` |
 | Waystones | 拠点間ワープができる道標・スクロールを追加 | テレポート石 | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/waystones/version/CEfraVFf) | `waystones-neoforge-26.3-26.3.0.3.jar` |
 
@@ -148,7 +148,8 @@
 | Sophisticated Core | Sophisticated Backpacks、Sophisticated Storage | 両方 | `26.3-1.5.44.2512` | [Modrinth](https://modrinth.com/mod/sophisticated-core/version/NXUUJZHN) | `sophisticatedcore-26.3-1.5.44.2512.jar` |
 | Balm | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/balm/version/QcBcRJZb) | `balm-neoforge-26.3-26.3.0.3.jar` |
 | Shogi | Waystones | 両方 | `26.3.0.3+neoforge-26.3` | [Modrinth](https://modrinth.com/mod/shogi/version/wFw6qDQV) | `shogi-neoforge-26.3-26.3.0.3.jar` |
-| KotlinLangForge | VeinMiner、VeinMiner Hotkey | 両方（Hotkey なしならサーバー） | `2.20.1-k2.5.0-3.1+neoforge` | [Modrinth](https://modrinth.com/mod/kotlin-lang-forge/version/JKB9DXEq) | `KotlinLangForge-2.20.1-k2.5.0-3.1+neoforge.jar` |
+| Amber | Liteminer | 両方 | `11.7.0+26.3` | [Modrinth](https://modrinth.com/mod/amber/version/sgiz7RT6) | `amber-neoforge-11.7.0+26.3.jar` |
+| Konfig | Liteminer | 両方 | `0.10.3+26.3` | [Modrinth](https://modrinth.com/mod/konfig/version/QfoTwo3w) | `konfig-neoforge-0.10.3+26.3.jar` |
 | Cloth Config API | Building Wands | 両方 | `26.3.161+neoforge` | [Modrinth](https://modrinth.com/mod/cloth-config/version/KWfYVFYi) | `cloth-config-neoforge-26.3.161.jar` |
 | Architectury API | CobbleFurnies | 両方 | `22.1.7+neoforge` | [Modrinth](https://modrinth.com/mod/architectury-api/version/qsquQ3dx) | `architectury-neoforge-22.1.7.jar` |
 | Athena | CobbleFurnies | 両方 | `4.7.5` | [Modrinth](https://modrinth.com/mod/athena-ctm/version/PF9u2PLP) | `athena-4.7.5.jar` |

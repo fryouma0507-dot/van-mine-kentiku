@@ -23,7 +23,7 @@ Croptopia・Farmer’s Delight 26 Neo Ver・Tectonic・Formations Overworld・[W
 
 ### ネザー・エンドの追加（2026-12-06）
 
-Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加しました。前提ライブラリとクライアント必須MODの追加はありません。現在はサーバー80 JAR・クライアント56 JARです。[追加一覧・クライアント要件・既存ディメンションの注意](../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。対象ワールドの削除・リセット・起動検証は実施していません。
+Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加しました。前提ライブラリとクライアント必須MODの追加はありません。その後、一括破壊MODをVeinMiner系からLiteminer（`4.5.2+26.3`＋前提のAmber・Konfig）へ差し替えています。現在はサーバー81 JAR・クライアント56 JARです。[追加一覧・クライアント要件・既存ディメンションの注意](../../doc/materials/implementation/mod-additions-nether-end-2026-12-06.hm.md)を確認してください。対象ワールドの削除・リセット・起動検証は実施していません。一括破壊MOD差し替えを含む最新構成は v1.3.0 のZIPに含まれます。
 
 ### ZIPのダウンロード
 
@@ -63,7 +63,7 @@ Incendium Legacy 5.5.4+26.3とNullscape 2.0.1+26.3を`server/mods/`へ追加し�
 
 ### 検証状況
 
-現在のJAR数はサーバー用80個・クライアント用56個です。過去のサーバー起動完了ログは、Biomes O’ Plentyを含む旧構成に対するものです。
+現在のJAR数はサーバー用81個・クライアント用56個です。過去のサーバー起動完了ログは、Biomes O’ Plentyを含む旧構成に対するものです。
 今回の変更では、Terralithの配布元とのファイル照合、Lithostitchedの依存条件、残したMODの必須依存先の同梱、両側のREADME一覧と実ファイルの一致を確認しています。Terralith差し替え後の起動・ワールド生成・サーバー接続は確認していません。
 
 今回追加分は、配布ファイルの整合性・必須依存の同梱・README一覧との一致を静的に確認しています。追加後の実機動作は未確認です。
